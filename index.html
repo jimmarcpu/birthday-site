@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fecfef, #fbc2eb, #a6c1ee);
+      text-align: center;
+      padding: 50px;
+      overflow: hidden;
+    }
+    h1 {
+      color: #fff;
+      font-size: 3em;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+    p {
+      color: #b60606;
+      font-size: 1.5em;
+    }
+    .card {
+      background: rgba(255,255,255,0.85);
+      padding: 30px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 30px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      max-width: 600px;
+    }
+    a {
+      display: inline-block;
+      margin: 15px;
+      text-decoration: none;
+      color: #fff;
+      background: #ff6f91;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #ff3c6f;
+      transform: scale(1.05);
+    }
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -50px;
+      color: #ff3c6f;
+      font-size: 2em;
+      animation: floatUp 6s infinite ease-in;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday, Poy! 🎂</h1>
+  <div class="card">
+    <p>Wishing you all the happiness in the world today and always.</p>
+    <p>💖 You mean everything to me 💖</p>
+    <a href="gallery.html">See Our Memories ➡</a>
+    <a href="letter.html">Read My Love Letter 💌</a>
+  </div>
+
+  <!-- Confetti Script -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // Confetti bursts every 2 seconds
+    setInterval(() => {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }, 2000);
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 1000);
+  </script>
+</body>
+</html>
